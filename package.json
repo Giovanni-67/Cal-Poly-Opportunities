@@ -1,0 +1,11 @@
+{
+  "name": "cal-poly-opportunities",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "verify": "node tests/verify.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

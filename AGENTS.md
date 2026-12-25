@@ -33,7 +33,7 @@ Major and interests guide discovery, never restrict who may explore. Do not show
 - Separate reference imagery from factual sources. Use licensed or approved assets; label illustrative or fictional content. Do not fabricate metrics, testimonials, integrations, live conditions, or verification.
 - Do not add secrets, private records, runtime model calls, a backend, a required paid service, or unsolicited analytics.
 - Use safe text rendering, keyboard-operable controls, visible focus, readable contrast, responsive layouts, and reduced-motion support. Prefer short, purposeful transitions over perpetual motion.
-- Run relevant functional and boundary checks. Preview the actual proposed branch before approval and report checks not run. Screenshots or code diffs alone do not establish interactive correctness.
+- Run `npm run verify` (after `npm ci` and `npx playwright install chromium`); see VERIFICATION.md for scope and legacy template checks. Preview the actual proposed branch before approval and report checks not run. Screenshots or code diffs alone do not establish interactive correctness.
 - After human preview approval, open a PR only when requested. Summarize changed files and tests. Do not merge or publish without explicit approval.
 - After the human merges, verify the same registered root Pages URL. Do not request a duplicate portal submission merely because the content changed.
 

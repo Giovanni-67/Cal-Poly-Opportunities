@@ -1,5 +1,32 @@
 # Opportunity Matcher verification
 
+## Current application gate
+
+From the repository root, install test-only dependencies once with `npm ci` and
+`npx playwright install chromium`, then run `npm run verify`. The same command
+runs on GitHub Actions for pushes and pull requests, with read-only permissions
+and no publishing step. CI installs Chromium and its Linux dependencies.
+
+The gate checks application JavaScript syntax, all current `tests/*.test.cjs`
+suites, 48 preserved coastal/template checks, and the real `tests/browser.html` controller integration suite in
+Chromium served from an ephemeral loopback-only HTTP origin. Browser requests
+are limited to read-only requests to that origin; external requests, form POSTs,
+and WebSockets are blocked and fail the gate if attempted. No actual portal,
+source-site scraping, sign-in, report delivery, or writes to real data are tested.
+The browser uses isolated temporary fixture storage and a fresh context, with a direct entrypoint smoke covering native search, modal details, keyboard dismissal, and a temporary bookmark.
+Manually verify official-source accuracy, native keyboard interactions,
+screen readers, other browsers, and the actual approved preview as relevant.
+
+On the unchanged main baseline f67bb06, the historical `node tests/check.cjs`
+suite failed because two checks required wording removed in the owner-approved
+public-facing README. A read-only diagnostic that continued after each failed
+assertion found 46 of 48 passed. The two checks now enforce the same teaching
+safety invariants from their current authoritative files: the facilitator's
+ordered STOP workflow, AGENTS approval/portal/privacy constraints, HELP's
+distinct repository and live URL guidance, and SPEC's topic-neutral example
+rule. All 48 are part of the gate; the actual teaching files and coastal
+example remain unchanged.
+
 September 12, 2026 — first implementation on `build/opportunity-matcher`.
 
 ## Functional checks

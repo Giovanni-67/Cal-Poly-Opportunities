@@ -131,17 +131,30 @@ check('all local Markdown links resolve', () => {
   }
 });
 
-check('README enforces deploy, portal success, and STOP 1 before agent work', () => {
-  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-  const deploy = readme.indexOf('Copy and deploy the untouched starter');
-  const submit = readme.indexOf('Submit the live starter before building');
-  const stop = readme.indexOf('STOP 1: Live and submitted');
-  const agent = readme.indexOf('Connect your agent to your copy');
-  const brief = readme.indexOf('Approve your idea and instructions');
-  assert.ok(deploy >= 0 && deploy < submit && submit < stop && stop < agent && agent < brief);
-  assert.match(readme, /portal submission succeeds/i);
-  assert.match(readme, /https:\/\/github\.com\/YOUR-USERNAME\/YOUR-REPO/);
-  assert.match(readme, /https:\/\/YOUR-USERNAME\.github\.io\/YOUR-REPO\//);
+check('facilitator sequence and AGENTS enforce deployment, portal confirmation, and STOP 1 before agent work', () => {
+  // The public project README was approved as a showcase, not a starter tutorial.
+  // The preserved facilitator sequence and agent approval rules now carry this invariant.
+  const facilitator = fs.readFileSync(path.join(root, 'docs/FACILITATOR.md'), 'utf8');
+  const schedule = facilitator.slice(facilitator.indexOf('## Proposed first hour'));
+  const deploySubmit = schedule.indexOf('copy, deploy the untouched starter, submit, STOP 1');
+  const agent = schedule.indexOf('Connect the agent or choose the browser fallback');
+  const brief = schedule.indexOf('Propose, approve, and save TARGET/rule; verify starter preview, STOP 2');
+  const build = schedule.indexOf('Build on a branch, inspect the interaction and rule, make one bounded revision, approve the PR');
+  const merge = schedule.indexOf('Human merge and same-URL deployment check, STOP 3');
+  assert.ok(deploySubmit >= 0 && deploySubmit < agent && agent < brief && brief < build && build < merge);
+  assert.match(facilitator, /the untouched starter opens at the student's actual Pages URL and the portal entry exists/i);
+  assert.match(facilitator, /a live page alone is not submission evidence/i);
+  assert.match(facilitator, /student confirmation establishes portal success/i);
+  const agents = fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8');
+  assert.match(agents, /ask the student to confirm both facts/i);
+  assert.match(agents, /unchanged starter opens at their actual GitHub Pages URL/i);
+  assert.match(agents, /successfully submitted that URL in \*\*Builds\*\* at https:\/\/calpolyvibecoding\.com\/portal/i);
+  assert.match(agents, /Do not infer portal success from a live URL/i);
+  assert.match(agents, /Do not query private member records or ask for credentials/i);
+  assert.match(agents, /If either prerequisite is incomplete,[\s\S]*?stop personal implementation/i);
+  assert.match(agents, /Do not start the personal build until the brief is correct and the unchanged starter has a usable preview/i);
+  const help = fs.readFileSync(path.join(root, 'docs/HELP.md'), 'utf8');
+  assert.match(help, /The repository URL begins with `github\.com`\. The live site normally ends with `github\.io\/YOUR-REPO\/`\. Submit the live site URL to the portal\./i);
 });
 
 check('browser fallback saves and reads the brief before STOP 2 and HTML generation', () => {
@@ -166,7 +179,7 @@ check('student instructions remain topic-neutral and the demo stays separate', (
     .map((relative) => fs.readFileSync(path.join(root, relative), 'utf8'))
     .join('\n');
   assert.doesNotMatch(studentText, /profile-(starter|finance|software|consumer)|Analyzer|Showcase/);
-  assert.match(studentText, /one example, not your assignment/i);
+  assert.match(studentText, /demonstrates the format, not a required topic/i);
   assert.match(studentText, /Do not impose the coastal example's topic/i);
 });
 
